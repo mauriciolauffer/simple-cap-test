@@ -1,6 +1,6 @@
 {
   "name": "simplecaptest",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A simple CAP project.",
   "dependencies": {
     "@sap/cds": "^9.6.1",
