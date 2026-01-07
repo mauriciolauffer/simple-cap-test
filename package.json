@@ -1,0 +1,36 @@
+{
+  "name": "simplecaptest",
+  "version": "1.0.1",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap/cds": "^9.6.1",
+    "express": "^4.22.1"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.1.2",
+    "@eslint/js": "^9.39.1",
+    "@sap/cds-dk": "^9.6.0",
+    "@sap/eslint-plugin-cds": "^4.1.0",
+    "eslint": "^9.39.2",
+    "mbt": "^1.2.34"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "ci-lint": "eslint --cache",
+    "build": "mbt build -t gen --mtar archive",
+    "deploy": "cf deploy gen/archive.mtar --retries 0 --delete-services",
+    "undeploy": "cf undeploy simplecaptest --delete-services"
+  },
+  "private": true,
+  "sapux": [
+    "app/admin-books",
+    "app/browse"
+  ],
+  "cds": {
+    "requires": {
+      "destinations": true,
+      "html5-repo": true,
+      "workzone": true
+    }
+  }
+}
